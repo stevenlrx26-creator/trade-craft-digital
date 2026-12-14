@@ -16,10 +16,45 @@
     });
   }
 
+  const auditForm = document.getElementById("auditForm");
   const auditSuccess = document.getElementById("auditSuccess");
-  if (auditSuccess && new URLSearchParams(window.location.search).get("sent") === "1") {
-    auditSuccess.textContent =
-      "✓ Got it! Your audit request has been sent to Steven. Expect your 60-second video within 1 business day.";
-    auditSuccess.hidden = false;
+  if (auditForm && auditSuccess) {
+    auditForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = auditForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.textContent : "";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending request...";
+      }
+
+      try {
+        const formData = new FormData(auditForm);
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData,
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || "Submission failed");
+        }
+
+        auditSuccess.textContent =
+          "✓ Got it! Your audit request has been sent to Steven. Expect your 60-second video within 1 business day.";
+        auditSuccess.hidden = false;
+        auditForm.reset();
+      } catch (_err) {
+        auditSuccess.textContent =
+          "Something went wrong — please email steven@seccon.co.za directly and I'll reply right away.";
+        auditSuccess.hidden = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+    });
   }
 })();
