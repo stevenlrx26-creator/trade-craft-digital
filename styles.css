@@ -186,6 +186,38 @@ a {
   background: var(--slate-800);
 }
 
+.btn--whatsapp {
+  background: #16a34a;
+  color: var(--white);
+}
+
+.btn--whatsapp:hover {
+  background: #15803d;
+}
+
+.wa-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #16a34a;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(22, 163, 74, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.wa-float:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
 .btn--outline {
   color: var(--white);
   border-color: rgba(255, 255, 255, 0.32);

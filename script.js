@@ -47,7 +47,7 @@
         auditForm.reset();
       } catch (_err) {
         auditSuccess.textContent =
-          "Something went wrong — please email steven@seccon.co.za directly and I'll reply right away.";
+          "Something went wrong — please email tradecraftdigital.uk@gmail.com or message Steven on WhatsApp.";
         auditSuccess.hidden = false;
       } finally {
         if (submitBtn) {
