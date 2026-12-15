@@ -450,6 +450,68 @@ a {
   margin: 0;
 }
 
+/* Founder Section */
+.founder-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.founder-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--slate-900), #1e3a5f);
+  color: var(--amber-500);
+  border: 3px solid #fef3c7;
+  display: grid;
+  place-items: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.3rem;
+  font-weight: 800;
+}
+
+.founder-body h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  margin-bottom: 0.75rem;
+}
+
+.founder-body p {
+  color: var(--slate-600);
+  font-size: 0.96rem;
+  margin: 0 0 0.9rem;
+  max-width: 68ch;
+}
+
+.founder-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.founder-highlights span {
+  background: #fef3c7;
+  color: var(--amber-700);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+}
+
+@media (max-width: 720px) {
+  .founder-card {
+    grid-template-columns: 1fr;
+    padding: 1.65rem;
+  }
+}
+
 /* Pricing */
 .pricing-grid {
   display: grid;
